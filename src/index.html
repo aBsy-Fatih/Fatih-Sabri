@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hana Diyet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <div class="avatar" id="avatar"></div>
+      <div class="ring" id="ring-kcal">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="11"/>
+          <circle class="bar" cx="50" cy="50" r="42" fill="none" stroke="var(--c-kcal)" stroke-width="11" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+        </svg>
+        <div class="ring-label"><b id="kcal-left">0</b><small id="kcal-sub">kcal kaldı</small></div>
+      </div>
+      <div class="macros">
+        <div class="macro"><span>Protein</span><div class="meter"><i id="m-p" style="background:var(--c-p)"></i></div><span class="val" id="v-p">0 / 0 g</span></div>
+        <div class="macro"><span>Karb</span><div class="meter"><i id="m-c" style="background:var(--c-c)"></i></div><span class="val" id="v-c">0 / 0 g</span></div>
+        <div class="macro"><span>Yağ</span><div class="meter"><i id="m-f" style="background:var(--c-f)"></i></div><span class="val" id="v-f">0 / 0 g</span></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span class="streak" id="streak">0 gün seri</span>
+      <span class="spacer"></span>
+      <button class="chip-btn" id="btn-log" type="button">Bugün</button>
+      <button class="chip-btn" id="btn-settings" type="button">Ayarlar</button>
+    </div>
+  </header>
+
+  <main class="chat" id="chat" aria-live="polite"></main>
+  <div class="quick" id="quick"></div>
+  <form class="composer" id="composer" autocomplete="off">
+    <input id="input" type="text" placeholder="Örn: 500 gr pilav" aria-label="Mesaj yaz" enterkeyhint="send">
+    <button type="submit">Gönder</button>
+  </form>
+</div>
+<div id="sheet-root"></div>
+
+<script src="foods.js"></script>
+<script src="parser.js"></script>
+<script src="character.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="onboard.js"></script>
+</body>
+</html>
